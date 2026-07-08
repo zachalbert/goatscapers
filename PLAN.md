@@ -9,12 +9,13 @@
 
 | | |
 |---|---|
-| **Current phase** | **Phase 1 — Project scaffold & foundation** (not yet started) |
+| **Current phase** | **Visual direction LOCKED (Sprout).** Home screen rebuilt in it; design system documented in [`design.md`](./design.md). Next up: Phase 4 (Create account). |
 | **Last updated** | 2026-07-07 |
-| **Last session did** | Created project folder, initialized git (`main`), traced logo → crisp SVG, wrote this plan. |
-| **Next action** | Scaffold the Next.js + Tailwind + shadcn/ui app (see [§9 Setup Walkthrough](#9-setup--deployment-walkthrough-beginner-friendly), Phase 1). |
-| **Live URL** | _(none yet — added after first Vercel deploy)_ |
-| **GitHub repo** | _(none yet — you'll create it; see Phase 1)_ |
+| **Last session did** | Explored 3 more homepage directions; Zac chose **Sprout**. Promoted it to the official `/` and the app-wide design system (fonts + tokens), kept the `/explore/*` alternatives, and wrote `design.md`. Verified on desktop + mobile. |
+| **Next action** | Build Phase 4 (Create account) in the Sprout language (see `design.md`). Optionally push to `main` to deploy. |
+| **Live URL** | _(none yet — auto-deploys when you push to `main`; Vercel is connected)_ |
+| **GitHub repo** | `git@github.com:zachalbert/goatscapers.git` (public) |
+| **Run locally** | `npm run dev` → `http://localhost:3000` (phone on same Wi-Fi: `http://192.168.4.52:3000`) |
 
 **Full task tracker is at the bottom → [§11 Phase Tracker](#11-phase-tracker).** Keep it updated at the end of every session.
 
@@ -67,7 +68,9 @@ A tester can, on their own phone, open the link and complete the full flow (acco
 
 ## 3. Brand & Design System
 
-The design system is what keeps every screen faithful. When building mockups, pull colors, type, and tone from here — don't invent new ones.
+> ⚠️ **Superseded by [`design.md`](./design.md) (direction: Sprout, locked Session 3).** That file is the authoritative design system — palette, type, the sticker style, components, and consistency rules. The summary below is kept for context but `design.md` wins on any conflict.
+
+The design system is what keeps every screen faithful. When building mockups, pull colors, type, and tone from `design.md` — don't invent new ones.
 
 ### Logo & assets
 | File | Use |
@@ -97,10 +100,11 @@ Primary green was sampled directly from the logo: **`#288828`** (`rgb(40,136,40)
 
 Neutrals: prefer **warm** grays (Tailwind `stone`) over cool ones, to match the natural/earthy feel.
 
-### Typography
-- **Headings / display:** **Poppins** (600–700 weight) — rounded, friendly, approachable. _(Alternative if we want more personality later: Fraunces.)_
-- **Body / UI:** **Inter** — clean and highly legible (also shadcn/ui's default).
-- Load both via `next/font/google` in Phase 1. Sentence case for almost everything (headings, buttons, labels).
+### Typography _(locked Session 3 — see `design.md` §4)_
+- **Headings / display:** **Fredoka** (chunky, rounded, playful) via `font-display`.
+- **Body / UI:** **Nunito** (warm, legible) — default `font-sans`.
+- Loaded via `next/font/google` in `src/app/layout.tsx`; mapped to `--font-display` / `--font-sans` in `globals.css`.
+- Sentence case for almost everything (headings, buttons, labels).
 
 ### Look & feel
 - **Rounded and soft:** generous border-radius (`rounded-xl`/`rounded-2xl`), soft shadows, comfortable padding. Friendly, not sharp/corporate.
@@ -277,8 +281,8 @@ goatscapers/
 ├── .gitignore
 ├── package.json
 ├── next.config.ts
-├── tailwind.config.ts          ← brand colors/fonts wired in here
-├── components.json             ← shadcn config
+├── postcss.config.mjs          ← Tailwind v4 (no tailwind.config.ts; tokens live in globals.css)
+├── components.json             ← shadcn config (added when shadcn is initialized)
 ├── public/
 │   ├── logo.svg                ← copied from assets/brand/
 │   └── favicon / app icons
@@ -394,9 +398,9 @@ gh repo create goatscapers --private --source=. --remote=origin --push
 | Phase | Goal | Status |
 |---|---|---|
 | **0 — Planning & brand** | Folder, git, logo→SVG, this plan | ✅ (optional first commit deferred to §9 Step D) |
-| **1 — Scaffold & foundation** | Next.js+TS+Tailwind+shadcn; brand tokens & fonts; logo in `public/`; a real page deployed to prove the GitHub→Vercel pipeline | ⬜ |
-| **2 — Design system & shell** | App bar, mock data + types, shared components (GoatCard, StarRating, buttons), routing for all 5 screens (placeholders) | ⬜ |
-| **3 — Home / Landing** | Build screen 5.1 | ⬜ |
+| **1 — Scaffold & foundation** | Next.js 16 + TS + Tailwind v4 scaffolded; brand tokens + fonts wired; logo in `public/` + favicon | ✅ (deploy proven when you push to `main`) |
+| **2 — Design system & shell** | App bar, mock data + types, shared components (GoatCard, StarRating, buttons), routing for all 5 screens (placeholders) | 🟨 (design system LOCKED + documented in `design.md`; sticker button/card/chip patterns established; shadcn init, shared-component extraction, and mock data still to do) |
+| **3 — Home / Landing** | Build screen 5.1 | ✅ (built in **Sprout**, verified desktop + mobile) |
 | **4 — Create account** | Build screen 5.2 | ⬜ |
 | **5 — Choose & book a goat** | Build screen 5.3 (list + detail + booking form) | ⬜ |
 | **6 — Booking confirmation** | Build screen 5.4 | ⬜ |
@@ -415,6 +419,28 @@ gh repo create goatscapers --private --source=. --remote=origin --push
 
 ### Session log
 - **Session 1 — 2026-07-07:** Brainstormed scope (10 clarifying questions → defaults confirmed). Created folder + git (`main`). Traced provided PNG logo into a 5.9 KB SVG and verified it against the original in a browser. Sampled brand green `#288828`. Wrote `PLAN.md`. Next: scaffold in Phase 1.
+- **Session 3 — 2026-07-07:** Visual exploration — built 3 more homepage directions (Sprout/playful, Midnight Pasture/dark, The Almanac/vintage) at `/explore/*` plus a launcher. Zac chose **Sprout**. Promoted it: swapped global fonts to Fredoka + Nunito (`layout.tsx`), reset `globals.css` tokens to the Sprout palette (mint bg, logo green `#288828`, sun-yellow accent, ink outlines), and rebuilt the full homepage (`page.tsx`) in the Sprout language (header, hero, benefits, how-it-works, final CTA, footer). Kept the `/explore/*` alternatives per Zac (Meadow retired from `/`). Wrote **`design.md`** (authoritative design system + brand-consistency best practices). Verified `/` at 1440px + 390px, no console errors. Committed + pushed to `main`.
+- **Session 2 — 2026-07-07:** User pushed the repo to `git@github.com:zachalbert/goatscapers.git` (public) and connected Vercel. Scaffolded **Next.js 16 + Tailwind v4** (`create-next-app`, `src/` dir, `@/*` alias); read the version's bundled docs first (Next 16 has breaking changes). Installed `lucide-react`. Set the goat logo as favicon (`src/app/icon.svg`). Finalized type system as **Fraunces + Hanken Grotesk** (see §3). Wired brand tokens in `globals.css` and fonts in `layout.tsx`. Built the **Home screen** (`src/app/page.tsx`): sticky header, hero with layered-hills goat visual, benefits, how-it-works, final CTA, footer — CSS-only motion, mobile-first. Verified locally on desktop + 390px mobile with no console errors. Homepage CTAs link to `/signup` and `/goats` (built in later phases — they 404 until then). **Refined the desktop layout** (widened container to `max-w-7xl`, scaled up the hero headline + visual at `lg`) so it fills a laptop screen rather than reading as a narrow centered column; re-verified at 1440px and 390px.
+
+### Visual direction — LOCKED: **Sprout** (Session 3)
+Bold/toy-like: Fredoka + Nunito, logo-green + sun-yellow, ink outlines + sticker shadows. **The full design system is documented in [`design.md`](./design.md) — that is now the authoritative source for anything visual** (this section and §3 below are summaries).
+
+Sprout is now the official homepage at `/` and the app-wide design system (`layout.tsx` fonts + `globals.css` tokens). Routing state:
+| Route | Status |
+|---|---|
+| `/` | **Sprout — official homepage** |
+| `/explore/playful` | Sprout copy — kept for now (redundant with `/`) |
+| `/explore/dark` | Midnight Pasture — kept as reference alternative |
+| `/explore/vintage` | The Almanac — kept as reference alternative |
+| `/explore` | Launcher/index (updated: Sprout ★ official + alternatives) |
+| ~~Meadow~~ | Retired (was `/`; recoverable from git history) |
+
+Explore routes are **kept for now per Zac** (do not delete). The self-contained explore pages use their own fonts/colors, so the global Sprout tokens don't affect them.
+
+### Implementation notes (for the next session)
+- **shadcn/ui not yet initialized.** The homepage uses bespoke Tailwind (landing pages rarely need component primitives, and custom UI reads less generic). Initialize shadcn in **Phase 4 (Create account)** where form primitives (Input, Label, Button) genuinely pay off — align its CSS variables with the brand tokens already in `globals.css`.
+- **Header/footer/wordmark are currently inline** in `page.tsx`. Extract to shared components (`src/components/`) in Phase 2 when the second screen needs them.
+- **Tailwind v4** = no `tailwind.config.ts`. Brand tokens live in `src/app/globals.css` (`:root` vars + `@theme inline`). Add new tokens there.
 
 ---
 
